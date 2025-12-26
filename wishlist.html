@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        *{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+ font-family: 'Poppins', sans-serif;
+}
+
+body{
+  background:#f5efe6;
+}
+
+/* ================= TOP MENU ================= */
+.top-menu{
+  background:#c1a36a;
+  padding:28px 80px;
+}
+
+.top-menu ul{
+  list-style:none;
+  display:flex;
+  /* justify-content:space-between; */
+  gap:120px;
+}
+
+.top-menu li{
+  color:#fff;
+  font-size:18px;
+  cursor:pointer;
+}
+.top-menu li{
+  list-style:none;
+}
+
+.top-menu a{
+  text-decoration:none;
+  color:#fff;
+  /* font-size:14px; */
+  cursor:pointer;
+}
+
+
+/* ================= HEADER ================= */
+.header{
+  background:#d9ccb8;
+  padding:20px 80px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+/* ================= LOGO ================= */
+.logo h1{
+  font-size:30px;
+  font-weight:700;
+}
+
+.logo h1 span{
+  color:#c1a36a;
+  margin-left: -45px;
+}
+
+.logo p{
+  font-size:14px;
+  color:#fff;
+  margin-left: -45px;
+}
+
+/* ================= SEARCH ================= */
+.search-box{
+  background:#fffaf3;
+  padding:10px 18px;
+  border-radius:40px;
+  display:flex;
+  align-items:center;
+  width:550px;
+}
+
+.search-box input{
+  border:none;
+  outline:none;
+  flex:1;
+  font-size:16px;
+  background:transparent;
+}
+
+.search-box img{
+  width:20px;
+  height:20px;
+  cursor:pointer;
+}
+
+/* ================= ICONS ================= */
+.icons{
+  display:flex;
+  align-items:center;
+  gap:25px;
+}
+
+.icons img{
+  width:30px;
+  height:30px;
+  cursor:pointer;
+}
+
+
+/* ================= PROFILE ================= */
+.profile img{
+  width:45px;
+  height:45px;
+  border-radius:50%;
+  object-fit:cover;
+}
+    .restaurant-card{
+    display:flex;
+    width:1200px;
+    background:#fff;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+    margin:40px auto;
+    width: 100%;
+}
+
+/* IMAGE */
+.card-image img{
+    width:620px;
+    height:360px;
+    object-fit:cover;
+}
+
+/* DETAILS */
+.card-details{
+    flex:1;
+    padding:25px 30px;
+    position:relative;
+}
+
+/* HEADER */
+.card-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+}
+
+.card-header h2{
+    font-size:26px;
+    font-weight:600;
+    margin-bottom:4px;
+    margin-top: 30px;
+}
+
+.location{
+    font-size:16px;
+    color:#555;
+    line-height: 30px;
+}
+
+.card-header i{
+    font-size:26px;
+    color:#c5a56a;
+}
+
+/* LINE */
+hr{
+    border:none;
+    border-top:1px solid #ddd;
+    margin:18px 0;
+}
+
+/* CUISINE */
+.cuisine{
+    font-size:20px;
+    color:#333;
+    margin-bottom:16px;
+    margin-top: 55px;
+}
+
+/* FOOTER */
+.card-footer{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.cost{
+    font-size:20px;
+    color:#333;
+}
+
+.cost span{
+    font-weight:600;
+    color:#c5a56a;
+  line-height: 40px;
+}
+
+/* RATING */
+.rating{
+    font-size:20px;
+    color:#d6e64b;
+    margin-top: -42px;
+}
+/* ADD MORE */
+.add-more{
+    position:absolute;
+    right:30px;
+    bottom:50px;
+    font-size:20px;
+    color:#555;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:6px;
+   
+
+}
+
+.add-more i{
+    font-size:14px;
+    color:#555;
+   
+}
+.show-more-container {
+  background: #f7efe4; /* light beige background */
+  padding: 60px 0;
+  text-align: center;
+  margin-top: -54px;
+}
+
+.show-more-btn {
+  background-color: #c2a66a; /* gold/brown shade */
+  color: #fff;
+  border: none;
+  padding: 14px 40px;
+  font-size: 20px;
+  font-weight: 500;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+  
+}
+
+.show-more-btn:hover {
+  background-color: #b2955c;
+}
+.page-title {
+    text-align: center;
+    padding: 20px 0;
+    font-weight: 500;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+    padding: 40px;
+    align-items: flex-start;
+}
+
+/* Card Styling */
+.card {
+    display: flex;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    width: 600px;
+    height: 250px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    margin-left: -50px;
+}
+
+.card-img {
+    width: 300px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 20px;
+    flex-grow: 1;
+    position: relative;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.heart-icon {
+    color: #bc9e6c;
+    font-size: 29px;
+    margin-bottom: 18px;
+}
+
+.subtitle {
+    color: #666;
+    font-size: 20px;
+    line-height: 40px;
+}
+
+.price {
+    color: #bc9e6c;
+    font-weight: bold;
+    font-size: 20px;
+    line-height: 40px;
+}
+
+.add-more {
+    text-align: right;
+    font-size: 20px;
+    margin-top: 30px;
+    cursor: pointer;
+    margin-bottom: 33px;
+}
+
+/* Order Review Styling */
+.order-review {
+    width: 250px;
+    margin-left: 250px;
+   
+}
+
+.review-row {
+    display: flex;
+    justify-content: space-between;
+    margin-right: 30px;
+    margin-bottom: 8px;
+    font-size: 18px;
+     margin-top: 20px;
+     line-height: 10px;
+}
+
+.total-row {
+    font-weight: bold;
+    font-size: 20px;
+    text-align: right;
+    margin-top: 38px;
+    margin-bottom: 20px;
+}
+
+.total-amount {
+    color: #bc9e6c;
+    margin-right: 90px;
+    margin-top: 30px;
+}
+
+.reserve-btn {
+    background-color: #bc9e6c;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    width: 70%;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* ================= FOOTER ================= */
+/* ===== FOOTER TOP ===== */
+.footer-top{
+  background:#c1a36a;
+  padding:50px 30px 40px;
+  color:#fff;
+  margin-top: -40px;
+}
+
+.footer-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:40px;
+}
+
+.footer-grid h4{
+  margin-bottom:15px;
+  font-size:20px;
+  margin-left: 40px;
+}
+
+.footer-grid p{
+  font-size:20px;
+  margin-bottom:10px;
+  cursor:pointer;
+  margin-left: 40px;
+}
+
+/* ===== DIVIDER ===== */
+.divider{
+  height:1px;
+  background:#fff;
+  margin:30px 0;
+  opacity:0.7;
+}
+
+/* ===== CITY LINKS ===== */
+.city-links{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  font-size:17px;
+  margin-left: 40px;
+}
+
+/* ===== FOOTER BOTTOM ===== */
+.footer-bottom{
+  background:#2f2f2f;
+  padding:30px 80px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:#fff;
+}
+
+/* LEFT SIDE */
+.footer-bottom-left{
+  text-align:center;
+  font-size:19px;
+  margin-left: 300px;
+}
+
+.social-icons{
+  margin-top:30px;
+  font-size: 30px;
+}
+
+.social-icons i{
+  font-size:30px;
+  margin:0 8px;
+  cursor:pointer;
+}
+
+/* ICON COLORS */
+.fa-facebook-f{ color:#1877f2; }
+.fa-twitter{ color:#1da1f2; }
+.fa-instagram{ color:#e4405f; }
+
+/* RIGHT SIDE */
+.footer-bottom-right p{
+  margin-bottom:6px;
+  font-size:14px;
+}
+
+.footer-bottom-right i{
+  margin-right:8px;
+}
+/* ======================= */
+/* LARGE SCREENS (Laptop) */
+/* ======================= */
+@media (max-width: 1200px) {
+  .top-menu ul {
+    gap: 60px;
+  }
+
+  .search-box {
+    width: 400px;
+  }
+
+  .restaurant-card {
+    flex-direction: column;
+    width: 95%;
+  }
+
+  .card-image img {
+    width: 100%;
+    height: auto;
+  }
+
+  .container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .order-review {
+    margin-left: 0;
+    margin-top: 30px;
+  }
+}
+
+/* ======================= */
+/* TABLET VIEW */
+/* ======================= */
+@media (max-width: 992px) {
+
+  .top-menu ul {
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+  }
+
+  .header {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .search-box {
+    width: 100%;
+  }
+
+  .icons {
+    gap: 15px;
+  }
+
+  .card {
+    width: 90%;
+    flex-direction: column;
+    height: auto;
+  }
+
+  .card-img {
+    width: 100%;
+    height: 220px;
+  }
+
+  .container {
+    padding: 20px;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-bottom-left {
+    margin-left: 0;
+  }
+}
+
+/* ======================= */
+/* MOBILE VIEW */
+/* ======================= */
+@media (max-width: 576px) {
+
+  .top-menu {
+    padding: 15px;
+  }
+
+  .top-menu ul {
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .logo h1 {
+    font-size: 24px;
+  }
+
+  .logo p {
+    font-size: 12px;
+  }
+
+  .search-box {
+    width: 100%;
+    padding: 8px 12px;
+  }
+
+  .icons img {
+    width: 25px;
+    height: 25px;
+  }
+
+  .restaurant-card {
+    margin: 20px auto;
+  }
+
+  .card-header h2 {
+    font-size: 20px;
+  }
+
+  .cuisine {
+    font-size: 16px;
+  }
+
+  .cost {
+    font-size: 16px;
+  }
+
+  .rating {
+    font-size: 16px;
+  }
+
+  .show-more-btn {
+    width: 90%;
+    font-size: 18px;
+  }
+
+  .card {
+    width: 100%;
+  }
+
+  .order-review {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .reserve-btn {
+    width: 100%;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .city-links {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .footer-bottom {
+    padding: 20px;
+  }
+
+  .social-icons {
+    margin-top: 15px;
+  }
+}
+
+    </style>
+</head>
+<body>
+    <!-- TOP MENU -->
+<div class="top-menu">
+  <ul>
+      <li><a href="index.html">Home</a></li>
+  <li><a href="reservation.html">Reservation</a></li>
+  <li><a href="blog.html">Blog</a></li>
+  <li><a href="about us.html">About us</a></li>
+  <li><a href="contact us.html">Contact us</a></li>
+  <li><a href="help.html">Help</a></li>
+  </ul>
+</div>
+
+<!-- HEADER -->
+<header class="header">
+
+  <!-- LOGO -->
+  <div class="logo">
+    <h1><span>Book</span>mytable</h1>
+    <p>Never wait for your meal</p>
+  </div>
+
+ <div class="search-box">
+    <input type="text" placeholder="Search">
+    <i class="fa-solid fa-magnifying-glass"></i>
+  </div>
+
+
+  <!-- ICONS -->
+  <div class="icons">
+    <img src="bell image.png" alt="notification">
+    <img src="new human image.png" alt="support">
+    <img src="heart icon.png" alt="wishlist">
+
+    <div class="profile">
+      <img src="logo image.jpg" alt="profile">
+    </div>
+  </div>
+
+</header>
+  <div class="restaurant-card">
+  <div class="card-image">
+    <img src="about us image.jpg" alt="Restaurant">
+  </div>
+
+  <div class="card-details">
+    <div class="card-header">
+      <div>
+        <h2>Grant Buffet</h2>
+        <p class="location">Upper Ground Floor, East Court, Phoenix Market City, <br>Viman nagar, Chennai..</p>
+      </div>
+      <i class="fa-regular fa-heart"></i>
+    </div>
+
+   
+
+    <p class="cuisine">North Indian, Mohali, Italian, BBQ</p>
+
+    <div class="card-footer">
+      <p class="cost">
+        Cost for two : 
+        <br><span>Rs.1000</span>
+      </p>
+
+      <div class="rating">
+        ★★★★★
+      </div>
+    </div>
+  </div>
+</div>
+<div class="add-more">
+   <span onclick="window.location.href='reservation.html'">Add more</span>
+
+    <i class="fa-solid fa-plus"></i>
+</div>
+<div class="show-more-container">
+  <button class="show-more-btn">Show more</button>
+</div>
+ <h2 class="page-title">Menu Item Whitelist</h2>
+
+<main class="container">
+    <div class="card">
+        <img src="wishlist image.jpg" alt="Dessert" class="card-img">
+        <div class="card-content">
+            <div class="card-header">
+                <h3>Panno Catto</h3>
+                <span class="heart-icon">♥</span>
+            </div>
+            <p class="subtitle">North Indian, Mohali,<br> Italian, BBQ</p>
+            <p class="price">₹ 240</p>
+            <div class="add-more" onclick="window.location.href='home page 5.html'">
+  Add more +
+</div>
+
+        </div>
+    </div>
+
+    <div class="order-review">
+        <h3>Order Review</h3>
+        <div class="review-row"><span>Table Price:Rs: 1000</span></div>
+        <div class="review-row"><span>Menu Price:Rs: 240</span></div>
+        <div class="total-row">Total: <span class="total-amount">1240</span></div>
+        <button class="reserve-btn" onclick="window.location.href='reservation table.html'">
+  Reserve to Pay
+</button>
+
+    </div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+
+  <!-- TOP -->
+  <div class="footer-top">
+    <div class="footer-grid">
+
+      <div>
+        <h4>Company</h4>
+        <p>About Us</p>
+        <p>Contact Us</p>
+        <p>Customer Reviews</p>
+        <p>Add Your Restaurant</p>
+      </div>
+
+      <div>
+        <h4>Policy Info</h4>
+        <p>Terms & Conditions</p>
+        <p>Cookies Policy</p>
+        <p>Cancellation Policy</p>
+        <p>Privacy Policy</p>
+      </div>
+
+      <div>
+        <h4>Cities</h4>
+        <p>Chennai</p>
+        <p>Bangalore</p>
+        <p>Hyderabad</p>
+        <p>Mumbai</p>
+      </div>
+
+      <div>
+        <h4>Help</h4>
+        <p>Booking Status</p>
+        <p>Add Restaurant</p>
+      </div>
+
+    </div>
+
+    <!-- LINE -->
+    <div class="divider"></div>
+
+    <!-- CITY RESTAURANTS -->
+    <div class="city-links">
+      <p>Restaurant in Chennai</p>
+      <p>Restaurant in Bangalore</p>
+      <p>Restaurant in Hyderabad</p>
+      <p>Restaurant in Pune</p>
+      <p>Restaurant in Kolkata</p>
+      <p>Restaurant in Mumbai</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+  <div class="footer-bottom-left">
+    © 2025 Book My Table.Co.in. All rights reserved.
+
+    <div class="social-icons">
+      <i class="fab fa-facebook-f"></i>
+      <i class="fab fa-twitter"></i>
+      <i class="fab fa-instagram"></i>
+    </div>
+  </div>
+
+  <div class="footer-bottom-right">
+    <p><i class="fas fa-phone"></i> (123) 8940-985498</p>
+    <p><i class="fas fa-envelope"></i> Info@Bookmytable.com</p>
+    <p><i class="fas fa-location-dot"></i> Chennai 54375387</p>
+  </div>
+</div>
+
+</footer>
+
+
+</body>
+</html>
