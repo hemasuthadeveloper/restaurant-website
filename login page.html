@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Register Free</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+  background:#f6f0ea;
+}
+
+/* ================= TOP NAV ================= */
+nav{
+  background:#c1a36a;
+  padding:15px 60px;
+  display:flex;
+  justify-content:space-between;
+  color:#fff;
+  font-size:18px;
+}
+
+nav a{
+  color:#fff;
+  text-decoration:none;
+  margin-left:180px;
+}
+
+/* ================= MAIN ================= */
+.main{
+  display:flex;
+  height:calc(100vh - 60px);
+}
+
+/* ================= LEFT ================= */
+.left{
+  width:55%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* ================= CARD ================= */
+.card{
+  background:#fff;
+  width:500px;
+  padding:35px 40px;
+  border-radius:15px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.2);
+  position:relative;
+}
+
+.card h2{
+  text-align:center;
+  margin-bottom:25px;
+  font-size:32px;
+}
+
+.close{
+  position:absolute;
+  right:25px;
+  top:25px;
+  font-size:24px;
+  cursor:pointer;
+}
+
+/* ================= INPUT ================= */
+.input{
+  width:100%;
+  padding:14px 20px;
+  border-radius:30px;
+  border:2px solid #c1a36a;
+  margin-bottom:20px;
+  font-size:15px;
+  outline:none;
+}
+
+/* ================= LOGIN ROW ================= */
+.login-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin:15px 0;
+}
+
+.login-btn{
+  background:#c1a36a;
+  color:#fff;
+  border:none;
+  padding:12px 50px;
+  border-radius:30px;
+  font-size:18px;
+  cursor:pointer;
+}
+
+.forgot{
+  font-size:14px;
+  color:#333;
+  text-decoration:none;
+}
+
+/* ================= SIGN UP ================= */
+.or{
+  text-align:center;
+  margin:25px 0;
+  font-weight:500;
+  position:relative;
+}
+
+.or::before,
+.or::after{
+  content:'';
+  width:120px;
+  height:1px;
+  background:#999;
+  position:absolute;
+  top:50%;
+}
+
+.or::before{ left:0; }
+.or::after{ right:0; }
+
+/* ================= SOCIAL ================= */
+.social{
+  display:flex;
+  justify-content:space-around;
+  border:2px solid #000;
+  padding:12px;
+  border-radius:12px;
+  margin-bottom:20px;
+}
+
+.social img{
+  width:30px;
+  cursor:pointer;
+}
+
+/* ================= BOTTOM ================= */
+.bottom{
+  text-align:center;
+  font-size:14px;
+}
+
+.bottom span{
+  color:#c1a36a;
+  cursor:pointer;
+}
+
+/* ================= RIGHT ================= */
+.right{
+  width:45%;
+}
+
+.right img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-top-left-radius:20px;
+  border-bottom-left-radius:20px;
+}
+        /* ================= CITY ================= */
+.section{
+  
+  background:#f6efe4;
+  max-width:1200px;
+    margin:50px auto 20px;
+}
+
+.section h3{
+  text-align:center;
+  margin-bottom:30px;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* SCROLL CONTAINER */
+.scroll-wrapper{
+  overflow:hidden;
+  width:100%;
+}
+
+/* TRACK */
+.scroll-track{
+  display:flex;
+  gap:25px;
+  width:max-content;
+  animation: scroll-left 20s linear infinite;
+}
+
+/* CITY CARD */
+.city{
+  min-width:280px;
+}
+
+.city img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  border-radius:6px;
+}
+
+.city p{
+  text-align:center;
+  margin-top:10px;
+  font-weight:500;
+  font-family: 'Poppins', sans-serif;
+}
+.scroll-track{
+  display:flex;
+  gap:25px;
+  width:max-content;
+  animation: slideMove 20s linear infinite;
+}
+
+@keyframes slideMove{
+  0%{
+    transform: translateX(0);
+  }
+  100%{
+    transform: translateX(-50%);
+  }
+}
+
+
+/* LEFT TO RIGHT ANIMATION */
+@keyframes slideMove{
+    0%{
+        transform:translateX(0);
+    }
+    100%{
+        transform:translateX(-50%);
+    }
+} 
+
+/* ================= HOW IT WORKS ================= */
+.steps{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+  text-align:center;
+}
+
+.step{
+  padding:20px;
+}
+
+.step span{
+  font-size:30px;
+  display:block;
+  margin-bottom:10px;
+  color:#c1a36a;
+}
+
+/* ================= TOP IMAGE ================= */
+.review-banner{
+  background:url("customer support image.png") center/cover no-repeat;
+  height:260px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.review-banner h2{
+  color:#fff;
+  letter-spacing:2px;
+  font-size:26px;
+  margin-top: -185px;
+}
+
+/* ================= REVIEW STRIP ================= */
+.review-strip{
+  background:#c1a36a;
+  padding:40px 80px;
+}
+
+.review-cards{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  text-align:center;
+  gap:40px;
+}
+
+.review-card{
+  color:#fff;
+}
+
+.review-card img{
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  margin-bottom:10px;
+}
+
+.review-card h4{
+  font-weight:600;
+  margin-bottom:5px;
+  margin-right: 65px;
+}
+
+.stars{
+  font-size:14px;
+  margin-bottom:6px;
+  color: yellow;
+  margin-right: 65px;
+}
+
+.review-card p{
+  font-size:13px;
+  margin-left: 40px;
+ 
+}
+
+/* ================= MAP + SUBSCRIBE ================= */
+.offers-section{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  background:#f6efe4;
+  margin-top: 5px;
+}
+
+.map-box img{
+  width:100%;
+  height:320px;
+  object-fit:cover;
+  border-radius:6px;
+  
+}
+
+
+.subscribe-box{
+  padding:40px;
+}
+
+.two{
+  /* margin-bottom:83px; */
+ font-size: 30px;
+ margin-top: 50px;
+}
+
+.subscribe-box input{
+  padding:10px;
+  width:60%;
+  border:none;
+  border-radius:10px;
+  margin-top: 50px;
+  
+}
+.subscribe-box ::placeholder{
+  color: black;
+  margin-left: 20px;
+ 
+}
+
+.subscribe-box button{
+  padding:10px 22px;
+  background:#c1a36a;
+  color:#fff;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  margin-left:10px;
+}
+
+
+/* ================= FOOTER ================= */
+/* ===== FOOTER TOP ===== */
+.footer-top{
+  background:#c1a36a;
+  padding:50px 30px 40px;
+  color:#fff;
+}
+
+.footer-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:40px;
+}
+
+.footer-grid h4{
+  margin-bottom:15px;
+  font-size:20px;
+  margin-left: 40px;
+}
+
+.footer-grid p{
+  font-size:20px;
+  margin-bottom:10px;
+  cursor:pointer;
+  margin-left: 40px;
+}
+
+/* ===== DIVIDER ===== */
+.divider{
+  height:1px;
+  background:#fff;
+  margin:30px 0;
+  opacity:0.7;
+}
+
+/* ===== CITY LINKS ===== */
+.city-links{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  font-size:17px;
+  margin-left: 40px;
+}
+
+/* ===== FOOTER BOTTOM ===== */
+.footer-bottom{
+  background:#2f2f2f;
+  padding:30px 80px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:#fff;
+}
+
+/* LEFT SIDE */
+.footer-bottom-left{
+  text-align:center;
+  font-size:19px;
+  margin-left: 300px;
+}
+
+.social-icons{
+  margin-top:30px;
+  font-size: 30px;
+}
+
+.social-icons i{
+  font-size:30px;
+  margin:0 8px;
+  cursor:pointer;
+}
+
+/* ICON COLORS */
+.fa-facebook-f{ color:#1877f2; }
+.fa-twitter{ color:#1da1f2; }
+.fa-instagram{ color:#e4405f; }
+
+/* RIGHT SIDE */
+.footer-bottom-right p{
+  margin-bottom:6px;
+  font-size:14px;
+}
+
+.footer-bottom-right i{
+  margin-right:8px;
+}
+/* ===================== MOBILE (max-width: 480px) ===================== */
+@media (max-width: 480px) {
+
+  nav {
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px;
+    text-align: center;
+  }
+
+  nav a {
+    margin-left: 0;
+    display: block;
+  }
+
+  .main {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .left, .right {
+    width: 100%;
+  }
+
+  .right {
+    display: none;
+  }
+
+  .card {
+    width: 90%;
+    padding: 25px;
+  }
+
+  .input {
+    font-size: 14px;
+  }
+
+  .login-btn {
+    width: 100%;
+  }
+
+  .social {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .section {
+    padding: 10px;
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .review-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .offers-section {
+    grid-template-columns: 1fr;
+  }
+
+  .subscribe-box input {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+    gap: 15px;
+  }
+
+  .footer-bottom-left {
+    margin-left: 0;
+  }
+
+  .city-links {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+}
+
+
+/* ===================== TABLET (max-width: 768px) ===================== */
+@media (max-width: 768px) {
+
+  nav {
+    padding: 15px 30px;
+  }
+
+  .main {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .left, .right {
+    width: 100%;
+  }
+
+  .right img {
+    height: 300px;
+  }
+
+  .card {
+    width: 80%;
+  }
+
+  .steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .review-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-bottom-left {
+    margin-left: 0;
+  }
+}
+
+
+/* ===================== SMALL LAPTOP (max-width: 1024px) ===================== */
+@media (max-width: 1024px) {
+
+  nav {
+    padding: 15px 40px;
+  }
+
+  .card {
+    width: 90%;
+  }
+
+  .steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .review-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-bottom-left {
+    margin-left: 0;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+  <div>Reservation</div>
+  <div>
+    <a href="blog.html">Blog</a>
+    <a href="about us.html">About us</a>
+    <a href="contact us.html">Contact us</a>
+    <a href="help.html">Help</a>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- LEFT -->
+  <div class="left">
+    <div class="card">
+      <div class="close">×</div>
+
+      <h2>Register Free !</h2>
+
+      <input type="email" id="email" class="input" placeholder="Enter your e-mail">
+      <input type="password" id="password" class="input" placeholder="Password">
+
+
+      <div class="login-row">
+       <button class="login-btn" onclick="loginPage()">Login</button>
+
+        <a href="#" class="forgot">Forget your password?</a>
+      </div>
+
+      <div class="or">Sign Up Using</div>
+
+      <div class="social">
+        <img src="https://cdn-icons-png.flaticon.com/512/300/300221.png">
+        <img src="https://cdn-icons-png.flaticon.com/512/124/124010.png">
+        <img src="https://cdn-icons-png.flaticon.com/512/174/174855.png">
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733579.png">
+      </div>
+
+      <div class="bottom">
+        Don’t have an account ? <span>Create New Account</span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right">
+    <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1">
+  </div>
+
+</div>
+  <!-- CITY SCROLL SECTION -->
+<div class="section">
+  <h3>Explore restaurant your city</h3>
+
+  <div class="scroll-wrapper">
+    <div class="scroll-track">
+      
+      <!-- CITY CARD -->
+      <div class="city">
+        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1">
+        <p>Bangalore</p>
+      </div>
+
+      <div class="city">
+        <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe">
+        <p>Mumbai</p>
+      </div>
+
+      <div class="city">
+        <img src="https://images.unsplash.com/photo-1525755662778-989d0524087e">
+        <p>Chennai</p>
+      </div>
+
+      <div class="city">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836">
+        <p>Delhi</p>
+      </div>
+
+      <div class="city">
+        <img src="https://images.unsplash.com/photo-1498654896293-37aacf113fd9">
+        <p>Hyderabad</p>
+      </div>
+
+      <div class="city">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0">
+        <p>Pune</p>
+      </div>
+
+      <!-- DUPLICATE FOR SMOOTH LOOP -->
+      <div class="city">
+        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1">
+        <p>Bangalore</p>
+      </div>
+
+      <div class="city">
+        <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe">
+        <p>Mumbai</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+<!-- HOW IT WORKS -->
+<div class="section">
+  <h3>How it works</h3>
+
+  <div class="steps">
+    <div class="step">
+      <img src="image 1.png" alt="Search">
+      <p>Search restaurant</p>
+    </div>
+
+    <div class="step">
+      <img src="image 2.png" alt="Date">
+      <p>Select date / time</p>
+    </div>
+
+    <div class="step">
+      <img src="image 3.png" alt="Reserve">
+      <p>Reserve your table</p>
+    </div>
+
+    <div class="step">
+      <img src="image 4.png" alt="Serve">
+      <p>Get served instantly</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- TOP IMAGE -->
+<section class="review-banner">
+  <h2>Customer Reviews</h2>
+</section>
+
+<!-- CUSTOMER REVIEWS STRIP -->
+<section class="review-strip">
+  <div class="review-cards">
+
+    <div class="review-card">
+      <img src="customer 1.jpg">
+      <h4>Aman p</h4>
+      <div class="stars">★★★★★</div>
+      <p>Great and excellent service</p>
+    </div>
+
+    <div class="review-card">
+      <img src="customer 2.jpg">
+      <h4>David p</h4>
+      <div class="stars">★★★★★</div>
+      <p>Great and excellent service</p>
+    </div>
+
+    <div class="review-card">
+      <img src="customer 3.jpg">
+      <h4>Gopi p</h4>
+      <div class="stars">★★★★★</div>
+      <p>Great and excellent service</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- MAP + SUBSCRIBE -->
+<!-- MAP + SUBSCRIBE -->
+<section class="offers-section">
+
+  <div class="map-box">
+    <img src="map image.png" alt="Map location">
+  </div>
+
+  <div class="subscribe-box">
+    <h3 class="two">Get offers in Your Inbox</h3>
+    <input type="email" class="email-input" placeholder="Enter your mail">
+
+    <button>Subscribe</button>
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+  <!-- TOP -->
+  <div class="footer-top">
+    <div class="footer-grid">
+
+      <div>
+        <h4>Company</h4>
+        <p>About Us</p>
+        <p>Contact Us</p>
+        <p>Customer Reviews</p>
+        <p>Add Your Restaurant</p>
+      </div>
+
+      <div>
+        <h4>Policy Info</h4>
+        <p>Terms & Conditions</p>
+        <p>Cookies Policy</p>
+        <p>Cancellation Policy</p>
+        <p>Privacy Policy</p>
+      </div>
+
+      <div>
+        <h4>Cities</h4>
+        <p>Chennai</p>
+        <p>Bangalore</p>
+        <p>Hyderabad</p>
+        <p>Mumbai</p>
+      </div>
+
+      <div>
+        <h4>Help</h4>
+        <p>Booking Status</p>
+        <p>Add Restaurant</p>
+      </div>
+
+    </div>
+
+    <!-- LINE -->
+    <div class="divider"></div>
+
+    <!-- CITY RESTAURANTS -->
+    <div class="city-links">
+      <p>Restaurant in Chennai</p>
+      <p>Restaurant in Bangalore</p>
+      <p>Restaurant in Hyderabad</p>
+      <p>Restaurant in Pune</p>
+      <p>Restaurant in Kolkata</p>
+      <p>Restaurant in Mumbai</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+  <div class="footer-bottom-left">
+    © 2025 Book My Table.Co.in. All rights reserved.
+
+    <div class="social-icons">
+      <i class="fab fa-facebook-f"></i>
+      <i class="fab fa-twitter"></i>
+      <i class="fab fa-instagram"></i>
+    </div>
+  </div>
+
+  <div class="footer-bottom-right">
+    <p><i class="fas fa-phone"></i> (123) 8940-985498</p>
+    <p><i class="fas fa-envelope"></i> Info@Bookmytable.com</p>
+    <p><i class="fas fa-location-dot"></i> Chennai 54375387</p>
+  </div>
+</div>
+
+</footer>
+</body>
+<script>
+
+  window.onload = function () {
+    document.getElementById("email").value = "Amaran@gmail.com";
+    document.getElementById("password").value = "123456";
+  };
+
+  function loginPage(){
+    window.location.href = "index.html";
+  }
+
+
+
+
+</script>
+</html>

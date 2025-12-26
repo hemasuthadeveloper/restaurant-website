@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Restaurant Details</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+ font-family: 'Poppins', sans-serif;
+}
+
+body{
+  background:#f5efe6;
+}
+
+/* ================= TOP MENU ================= */
+.top-menu{
+  background:#c1a36a;
+  padding:26px 80px;
+}
+
+.top-menu ul{
+  list-style:none;
+  display:flex;
+  /* justify-content:space-between; */
+  gap:115px;
+}
+
+.top-menu li{
+  color:#fff;
+  font-size:18px;
+  cursor:pointer;
+}
+
+/* ================= HEADER ================= */
+.header{
+  background:#d9ccb8;
+  padding:20px 80px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+/* ================= LOGO ================= */
+.logo h1{
+  font-size:30px;
+  font-weight:700;
+}
+
+.logo h1 span{
+  color:#c1a36a;
+  margin-left: -45px;
+}
+
+.logo p{
+  font-size:14px;
+  color:#fff;
+  margin-left: -45px;
+}
+.top-menu li{
+  list-style:none;
+}
+
+.top-menu a{
+  text-decoration:none;
+  color:#fff;
+  /* font-size:14px; */
+  cursor:pointer;
+}
+
+
+/* ================= SEARCH ================= */
+.search-box{
+  background:#fffaf3;
+  padding:10px 18px;
+  border-radius:40px;
+  display:flex;
+  align-items:center;
+  width:550px;
+}
+
+.search-box input{
+  border:none;
+  outline:none;
+  flex:1;
+  font-size:16px;
+  background:transparent;
+}
+
+.search-box img{
+  width:20px;
+  height:20px;
+  cursor:pointer;
+}
+
+/* ================= ICONS ================= */
+.icons{
+  display:flex;
+  align-items:center;
+  gap:25px;
+}
+
+.icons img{
+  width:30px;
+  height:30px;
+  cursor:pointer;
+}
+
+/* ================= PROFILE ================= */
+.profile img{
+  width:45px;
+  height:45px;
+  border-radius:50%;
+  object-fit:cover;
+}
+/* ===== CARD ===== */
+.card{
+  max-width:1200px;
+  margin:30px auto;
+  background:#fff;
+  display:flex;
+  border-radius:6px;
+  overflow:hidden;
+}
+
+.card-img{
+  width:50%;
+  height: 350px;
+}
+
+.card-img img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.card-content{
+  width:50%;
+  padding:30px;
+  position:relative;
+}
+
+.card-content h2{
+  font-size:25px;
+  margin-bottom:41px;
+  margin-top: 22px;
+}
+
+.address{
+  font-size:20px;
+  color:#555;
+  margin-bottom:14px;
+  line-height: 30px;
+}
+
+.card-content hr{
+  margin:15px 0;
+}
+
+.desc{
+  font-size:20px;
+  margin-bottom:27px;
+  margin-top: 33px;
+}
+
+.cost{
+  font-size:20px;
+}
+.cost span{
+    color: #b48d52;
+}
+
+
+
+.rating{
+  margin-top:10px;
+   color:#F0FF99;
+}
+
+.heart{
+  position:absolute;
+  top:25px;
+  right:25px;
+  font-size:22px;
+  color:#c9a24d;
+  cursor:pointer;
+}
+/* ===== TAB BOTTOM LINE ===== */
+.tab-line{
+  max-width:1200px;
+  margin:0 auto 20px;
+  height:2px;
+  color: white;
+  position:relative;
+}
+
+
+.tabs{
+  max-width:1200px;
+  margin:auto;
+  display:flex;
+  border: 2px solid black;
+  margin-top: -44px;
+  
+}
+
+.tab{
+  flex:1;
+  text-align:center;
+  padding:14px;
+  font-weight:600;
+  cursor:pointer;
+ 
+}
+
+.tab.active{
+  color:#c9a24d;
+}
+
+/* GOLD ACTIVE LINE */
+.active-line{
+  width:50%;
+  height:3px;
+  background:#c9a24d;
+  position:absolute;
+  top:-1px;
+  left:0;
+}
+ .overview-wrapper {
+      /* background: #f5f5f5; */
+     
+    }
+
+    .overview-card {
+      max-width: 1300px;
+      margin: auto;
+      background: #fff;
+      display: flex;
+      gap: 40px;
+      padding: 30px;
+      border-radius: 6px;
+      border: 1px solid #e5e5e5;
+      margin-top: -17px;
+    }
+
+    /* LEFT SECTION */
+    .left-content {
+      flex: 1.2;
+    }
+
+    .left-content h2 {
+      font-size: 22px;
+      margin-bottom: 45px;
+      color: #333;
+    }
+
+    .info-block {
+      margin-bottom: 18px;
+    }
+
+    .info-block h4 {
+      font-size: 20px;
+      font-weight: 600;
+      color: #555;
+      margin-bottom: 4px;
+    }
+
+    .info-block p {
+      font-size: 14px;
+      color: #777;
+      line-height: 1.6;
+    }
+
+    /* RIGHT SECTION */
+    .right-content {
+      flex: 1;
+    }
+
+    .right-content h4 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #555;
+    }
+
+    .right-content p {
+      font-size: 14px;
+      color: #777;
+      line-height: 1.5;
+    }
+
+    .timing {
+      margin-bottom: 18px;
+    }
+
+    .timing i {
+      margin-right: 6px;
+      color: #999;
+    }
+
+    .address {
+      margin-bottom: 18px;
+    }
+
+    .map img  {
+      width: 60%;
+      height: 160px;
+      border: none;
+      border-radius: 4px;
+      margin-bottom: 18px;
+    }
+
+    /* BUTTON */
+    .reserve-btn {
+      width: 50%;
+      padding: 12px;
+      background: #c9a063;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .reserve-btn:hover {
+      background: #b48d52;
+    }
+    /* ================= FOOTER ================= */
+/* ===== FOOTER TOP ===== */
+.footer-top{
+  background:#c1a36a;
+  padding:50px 30px 40px;
+  color:#fff;
+}
+
+.footer-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:40px;
+}
+
+.footer-grid h4{
+  margin-bottom:15px;
+  font-size:20px;
+  margin-left: 40px;
+}
+
+.footer-grid p{
+  font-size:20px;
+  margin-bottom:10px;
+  cursor:pointer;
+  margin-left: 40px;
+}
+
+/* ===== DIVIDER ===== */
+.divider{
+  height:1px;
+  background:#fff;
+  margin:30px 0;
+  opacity:0.7;
+}
+
+/* ===== CITY LINKS ===== */
+.city-links{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  font-size:17px;
+  margin-left: 40px;
+}
+
+/* ===== FOOTER BOTTOM ===== */
+.footer-bottom{
+  background:#2f2f2f;
+  padding:30px 80px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:#fff;
+}
+
+/* LEFT SIDE */
+.footer-bottom-left{
+  text-align:center;
+  font-size:19px;
+  margin-left: 300px;
+}
+
+.social-icons{
+  margin-top:30px;
+  font-size: 30px;
+}
+
+.social-icons i{
+  font-size:30px;
+  margin:0 8px;
+  cursor:pointer;
+}
+
+/* ICON COLORS */
+.fa-facebook-f{ color:#1877f2; }
+.fa-twitter{ color:#1da1f2; }
+.fa-instagram{ color:#e4405f; }
+
+/* RIGHT SIDE */
+.footer-bottom-right p{
+  margin-bottom:6px;
+  font-size:14px;
+}
+
+.footer-bottom-right i{
+  margin-right:8px;
+}
+.tabs {
+  display: flex;
+  gap: 20px;
+}
+
+.tab {
+  text-decoration: none;
+  padding: 10px 20px;
+  background: #f2f2f2;
+  color: #000;
+  border-radius: 6px;
+  font-weight: 500;
+}
+/* ================= MEDIA QUERIES ================= */
+
+/* Large Tablets and Small Laptops (992px - 1200px) */
+@media (max-width: 1200px) {
+    .top-menu {
+        padding: 26px 50px;
+    }
+    
+    .top-menu ul {
+        gap: 80px;
+    }
+    
+    .header {
+        padding: 20px 50px;
+    }
+    
+    .search-box {
+        width: 450px;
+    }
+    
+    .card {
+        max-width: 1000px;
+        margin: 25px 20px;
+    }
+    
+    .card-content h2 {
+        font-size: 23px;
+        margin-bottom: 35px;
+    }
+    
+    .address,
+    .desc,
+    .cost {
+        font-size: 18px;
+    }
+    
+    .tabs {
+        max-width: 1000px;
+        margin-left: 20px;
+        margin-right: 20px;
+    }
+    
+    .tab-line {
+        max-width: 1000px;
+        margin-left: 20px;
+        margin-right: 20px;
+    }
+    
+    .overview-card {
+        max-width: 1000px;
+        margin-left: 20px;
+        margin-right: 20px;
+        gap: 30px;
+        padding: 25px;
+    }
+    
+    .footer-bottom {
+        padding: 30px 50px;
+    }
+    
+    .footer-bottom-left {
+        margin-left: 200px;
+    }
+}
+
+/* Tablets (768px - 992px) */
+@media (max-width: 992px) {
+    .top-menu {
+        padding: 20px 30px;
+    }
+    
+    .top-menu ul {
+        gap: 40px;
+        flex-wrap: wrap;
+    }
+    
+    .top-menu li {
+        font-size: 16px;
+    }
+    
+    .header {
+        padding: 15px 30px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+    
+    .logo h1 {
+        font-size: 26px;
+    }
+    
+    .logo h1 span {
+        margin-left: -35px;
+    }
+    
+    .logo p {
+        font-size: 12px;
+        margin-left: -35px;
+    }
+    
+    .search-box {
+        width: 100%;
+        order: 3;
+    }
+    
+    .icons {
+        gap: 15px;
+    }
+    
+    .icons img {
+        width: 25px;
+        height: 25px;
+    }
+    
+    .profile img {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .card {
+        flex-direction: column;
+        max-width: 95%;
+        margin: 20px auto;
+    }
+    
+    .card-img {
+        width: 100%;
+        height: 300px;
+    }
+    
+    .card-content {
+        width: 100%;
+        padding: 25px;
+    }
+    
+    .card-content h2 {
+        font-size: 22px;
+        margin-bottom: 30px;
+        margin-top: 15px;
+    }
+    
+    .address,
+    .desc,
+    .cost {
+        font-size: 17px;
+    }
+    
+    .heart {
+        top: 20px;
+        right: 20px;
+        font-size: 20px;
+    }
+    
+    .tabs-wrapper {
+        padding: 0 15px;
+    }
+    
+    .tabs {
+        max-width: 100%;
+        margin: 20px 15px -44px;
+        gap: 10px;
+    }
+    
+    .tab {
+        padding: 12px;
+        font-size: 14px;
+    }
+    
+    .tab-line {
+        max-width: 100%;
+        margin: 0 15px 20px;
+    }
+    
+    .overview-card {
+        max-width: 95%;
+        margin: 0 auto;
+        margin-top: -17px;
+        flex-direction: column;
+        gap: 25px;
+        padding: 25px;
+    }
+    
+    .left-content h2 {
+        font-size: 20px;
+        margin-bottom: 30px;
+    }
+    
+    .info-block h4,
+    .right-content h4 {
+        font-size: 16px;
+    }
+    
+    .map img {
+        width: 80%;
+        height: 180px;
+    }
+    
+    .reserve-btn {
+        width: 60%;
+    }
+    
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+    
+    .footer-grid h4 {
+        margin-left: 20px;
+    }
+    
+    .footer-grid p {
+        margin-left: 20px;
+        font-size: 18px;
+    }
+    
+    .city-links {
+        grid-template-columns: repeat(2, 1fr);
+        margin-left: 20px;
+        font-size: 16px;
+    }
+    
+    .footer-bottom {
+        flex-direction: column;
+        padding: 30px 30px;
+        gap: 25px;
+        text-align: center;
+    }
+    
+    .footer-bottom-left {
+        margin-left: 0;
+    }
+}
+
+/* Mobile Devices (480px - 768px) */
+@media (max-width: 768px) {
+    .top-menu {
+        padding: 15px 20px;
+    }
+    
+    .top-menu ul {
+        gap: 20px;
+        justify-content: center;
+    }
+    
+    .top-menu li {
+        font-size: 14px;
+    }
+    
+    .header {
+        padding: 12px 20px;
+    }
+    
+    .logo h1 {
+        font-size: 22px;
+    }
+    
+    .logo h1 span {
+        margin-left: -30px;
+    }
+    
+    .logo p {
+        font-size: 11px;
+        margin-left: -30px;
+    }
+    
+    .search-box {
+        padding: 8px 15px;
+    }
+    
+    .search-box input {
+        font-size: 14px;
+    }
+    
+    .icons {
+        gap: 12px;
+    }
+    
+    .icons img {
+        width: 22px;
+        height: 22px;
+    }
+    
+    .profile img {
+        width: 35px;
+        height: 35px;
+    }
+    
+    .card {
+        max-width: 95%;
+        margin: 15px auto;
+    }
+    
+    .card-img {
+        height: 250px;
+    }
+    
+    .card-content {
+        padding: 20px;
+    }
+    
+    .card-content h2 {
+        font-size: 20px;
+        margin-bottom: 25px;
+        margin-top: 10px;
+    }
+    
+    .address {
+        font-size: 15px;
+        margin-bottom: 12px;
+        line-height: 24px;
+    }
+    
+    .desc {
+        font-size: 15px;
+        margin-bottom: 20px;
+        margin-top: 25px;
+    }
+    
+    .cost {
+        font-size: 15px;
+    }
+    
+    .rating {
+        margin-top: 8px;
+        font-size: 18px;
+    }
+    
+    .heart {
+        top: 15px;
+        right: 15px;
+        font-size: 18px;
+    }
+    
+    .tabs {
+        margin: 15px 10px -44px;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+    
+    .tab {
+        padding: 10px 15px;
+        font-size: 13px;
+        flex: 1;
+        min-width: 150px;
+    }
+    
+    .tab-line {
+        margin: 0 10px 15px;
+    }
+    
+    .overview-card {
+        max-width: 95%;
+        padding: 20px;
+        gap: 20px;
+    }
+    
+    .left-content h2 {
+        font-size: 18px;
+        margin-bottom: 25px;
+    }
+    
+    .info-block {
+        margin-bottom: 15px;
+    }
+    
+    .info-block h4 {
+        font-size: 15px;
+    }
+    
+    .info-block p,
+    .right-content p {
+        font-size: 13px;
+    }
+    
+    .right-content h4 {
+        font-size: 15px;
+    }
+    
+    .timing,
+    .address {
+        margin-bottom: 15px;
+    }
+    
+    .map img {
+        width: 100%;
+        height: 160px;
+    }
+    
+    .reserve-btn {
+        width: 100%;
+        padding: 12px;
+        font-size: 15px;
+    }
+    
+    .footer-top {
+        padding: 40px 20px 30px;
+    }
+    
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+    
+    .footer-grid h4 {
+        font-size: 18px;
+        margin-left: 10px;
+    }
+    
+    .footer-grid p {
+        font-size: 16px;
+        margin-left: 10px;
+    }
+    
+    .city-links {
+        grid-template-columns: 1fr;
+        margin-left: 10px;
+        font-size: 15px;
+    }
+    
+    .footer-bottom {
+        padding: 25px 20px;
+    }
+    
+    .footer-bottom-left {
+        font-size: 16px;
+    }
+    
+    .social-icons i {
+        font-size: 26px;
+    }
+    
+    .footer-bottom-right p {
+        font-size: 13px;
+    }
+}
+
+/* Small Mobile Devices (320px - 480px) */
+@media (max-width: 480px) {
+    .top-menu {
+        padding: 12px 15px;
+    }
+    
+    .top-menu ul {
+        gap: 15px;
+    }
+    
+    .top-menu li,
+    .top-menu a {
+        font-size: 12px;
+    }
+    
+    .header {
+        padding: 10px 15px;
+        justify-content: center;
+    }
+    
+    .logo h1 {
+        font-size: 18px;
+    }
+    
+    .logo h1 span {
+        margin-left: -20px;
+    }
+    
+    .logo p {
+        font-size: 10px;
+        margin-left: -20px;
+    }
+    
+    .search-box {
+        padding: 7px 12px;
+    }
+    
+    .search-box input {
+        font-size: 13px;
+    }
+    
+    .search-box img,
+    .search-box i {
+        width: 16px;
+        height: 16px;
+        font-size: 16px;
+    }
+    
+    .icons {
+        gap: 10px;
+    }
+    
+    .icons img {
+        width: 20px;
+        height: 20px;
+    }
+    
+    .profile img {
+        width: 30px;
+        height: 30px;
+    }
+    
+    .card {
+        max-width: 95%;
+        margin: 12px auto;
+    }
+    
+    .card-img {
+        height: 220px;
+    }
+    
+    .card-content {
+        padding: 15px;
+    }
+    
+    .card-content h2 {
+        font-size: 18px;
+        margin-bottom: 20px;
+        margin-top: 8px;
+    }
+    
+    .address {
+        font-size: 14px;
+        margin-bottom: 10px;
+        line-height: 22px;
+    }
+    
+    .card-content hr {
+        margin: 12px 0;
+    }
+    
+    .desc {
+        font-size: 14px;
+        margin-bottom: 18px;
+        margin-top: 20px;
+    }
+    
+    .cost {
+        font-size: 14px;
+    }
+    
+    .rating {
+        margin-top: 6px;
+        font-size: 16px;
+    }
+    
+    .heart {
+        top: 12px;
+        right: 12px;
+        font-size: 16px;
+    }
+    
+    .tabs {
+        margin: 12px 8px -44px;
+        gap: 6px;
+    }
+    
+    .tab {
+        padding: 8px 12px;
+        font-size: 12px;
+        min-width: 120px;
+    }
+    
+    .tab-line {
+        margin: 0 8px 12px;
+    }
+    
+    .active-line {
+        height: 2px;
+    }
+    
+    .overview-card {
+        max-width: 95%;
+        padding: 15px;
+        gap: 18px;
+    }
+    
+    .left-content h2 {
+        font-size: 16px;
+        margin-bottom: 20px;
+    }
+    
+    .info-block {
+        margin-bottom: 14px;
+    }
+    
+    .info-block h4 {
+        font-size: 14px;
+        margin-bottom: 3px;
+    }
+    
+    .info-block p,
+    .right-content p {
+        font-size: 12px;
+    }
+    
+    .right-content h4 {
+        font-size: 14px;
+        margin-bottom: 5px;
+    }
+    
+    .timing,
+    .address {
+        margin-bottom: 14px;
+    }
+    
+    .timing i {
+        margin-right: 4px;
+    }
+    
+    .map img {
+        width: 100%;
+        height: 140px;
+        margin-bottom: 14px;
+    }
+    
+    .reserve-btn {
+        width: 100%;
+        padding: 11px;
+        font-size: 14px;
+    }
+    
+    .footer-top {
+        padding: 30px 15px 25px;
+    }
+    
+    .footer-grid h4 {
+        font-size: 16px;
+        margin-left: 5px;
+        margin-bottom: 12px;
+    }
+    
+    .footer-grid p {
+        font-size: 14px;
+        margin-left: 5px;
+        margin-bottom: 8px;
+    }
+    
+    .divider {
+        margin: 20px 0;
+    }
+    
+    .city-links {
+        margin-left: 5px;
+        font-size: 13px;
+        gap: 15px;
+    }
+    
+    .footer-bottom {
+        padding: 20px 15px;
+    }
+    
+    .footer-bottom-left {
+        font-size: 14px;
+    }
+    
+    .social-icons {
+        margin-top: 15px;
+    }
+    
+    .social-icons i {
+        font-size: 24px;
+        margin: 0 6px;
+    }
+    
+    .footer-bottom-right p {
+        font-size: 12px;
+        margin-bottom: 5px;
+    }
+}
+
+/* Extra Small Mobile Devices (max-width: 320px) */
+@media (max-width: 320px) {
+    .top-menu {
+        padding: 10px;
+    }
+    
+    .top-menu ul {
+        gap: 10px;
+    }
+    
+    .top-menu li,
+    .top-menu a {
+        font-size: 11px;
+    }
+    
+    .header {
+        padding: 8px 10px;
+    }
+    
+    .logo h1 {
+        font-size: 16px;
+    }
+    
+    .logo h1 span {
+        margin-left: -15px;
+    }
+    
+    .logo p {
+        font-size: 9px;
+        margin-left: -15px;
+    }
+    
+    .icons {
+        gap: 8px;
+    }
+    
+    .icons img {
+        width: 18px;
+        height: 18px;
+    }
+    
+    .profile img {
+        width: 28px;
+        height: 28px;
+    }
+    
+    .card {
+        margin: 10px auto;
+    }
+    
+    .card-img {
+        height: 200px;
+    }
+    
+    .card-content {
+        padding: 12px;
+    }
+    
+    .card-content h2 {
+        font-size: 16px;
+        margin-bottom: 15px;
+    }
+    
+    .address,
+    .desc,
+    .cost {
+        font-size: 13px;
+    }
+    
+    .rating {
+        font-size: 14px;
+    }
+    
+    .heart {
+        font-size: 14px;
+    }
+    
+    .tabs {
+        margin: 10px 5px -44px;
+    }
+    
+    .tab {
+        padding: 7px 10px;
+        font-size: 11px;
+        min-width: 100px;
+    }
+    
+    .overview-card {
+        padding: 12px;
+    }
+    
+    .left-content h2 {
+        font-size: 15px;
+    }
+    
+    .info-block h4,
+    .right-content h4 {
+        font-size: 13px;
+    }
+    
+    .info-block p,
+    .right-content p {
+        font-size: 11px;
+    }
+    
+    .map img {
+        height: 120px;
+    }
+    
+    .reserve-btn {
+        padding: 10px;
+        font-size: 13px;
+    }
+    
+    .footer-grid h4 {
+        font-size: 15px;
+    }
+    
+    .footer-grid p {
+        font-size: 13px;
+    }
+    
+    .city-links {
+        font-size: 12px;
+    }
+    
+    .footer-bottom-left {
+        font-size: 13px;
+    }
+    
+    .social-icons i {
+        font-size: 22px;
+    }
+    
+    .footer-bottom-right p {
+        font-size: 11px;
+    }
+}
+
+/* Landscape Orientation for Mobile */
+@media (max-width: 768px) and (orientation: landscape) {
+    .card {
+        flex-direction: row;
+    }
+    
+    .card-img {
+        width: 50%;
+        height: 280px;
+    }
+    
+    .card-content {
+        width: 50%;
+    }
+    
+    .overview-card {
+        flex-direction: row;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .top-menu,
+    .icons,
+    .heart,
+    .tabs,
+    .footer-top,
+    .footer-bottom {
+        display: none;
+    }
+    
+    .card,
+    .overview-card {
+        page-break-inside: avoid;
+    }
+    
+    .reserve-btn {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOP MENU -->
+<div class="top-menu">
+  <ul>
+    <li><a href="index.html">Home</a></li>
+  <li><a href="reservation.html">Reservation</a></li>
+  <li><a href="blog.html">Blog</a></li>
+  <li><a href="about us.html">About us</a></li>
+  <li><a href="contact us.html">Contact us</a></li>
+  <li><a href="help.html">Help</a></li>
+  </ul>
+</div>
+
+<!-- HEADER -->
+<header class="header">
+
+  <!-- LOGO -->
+  <div class="logo">
+    <h1><span>Book</span>mytable</h1>
+    <p>Never wait for your meal</p>
+  </div>
+
+ <div class="search-box">
+    <input type="text" placeholder="Search">
+    <i class="fa-solid fa-magnifying-glass"></i>
+  </div>
+
+
+  <!-- ICONS -->
+  <!-- ICONS -->
+  <div class="icons">
+    <img src="bell image.png" alt="notification">
+   <img src="new human image.png" id="humanIcon" alt="support">
+<img src="heart icon.png" id="wishlistIcon" alt="wishlist">
+
+    <div class="profile">
+      <img src="logo image.jpg" alt="profile">
+    </div>
+  </div>
+
+</header>
+
+
+<!-- MAIN CARD -->
+<div class="card">
+
+  <div class="card-img">
+    <img src="about us image.jpg">
+  </div>
+
+  <div class="card-content">
+    <i class="fa-regular fa-heart heart"></i>
+
+    <h2>Grant Buffet</h2>
+    <div class="address">
+      Upper Ground Floor, East court, Phoenix <br>Market City,
+      Viman nagar, Chennai.
+    </div>
+
+    <hr>
+
+    <div class="desc">
+      North Indian, Mohali, Italian, BBQ
+    </div>
+
+    <div class="cost">
+      Cost for two : <span>Rs.1000</span>
+    </div>
+
+    <div class="rating">★★★★★</div>
+  </div>
+
+</div>
+
+<!-- TABS -->
+<div class="tabs-wrapper">
+
+  <div class="tabs">
+    <a href="home page 4.html" class="tab active">Overview Restaurant</a>
+  <a href="home page 5.html" class="tab">Menu Card</a>
+  </div>
+
+  <div class="tab-line">
+    <div class="active-line"></div>
+  </div>
+
+</div>
+<!-- BODY CONTENT START (WITHOUT BODY TAG) -->
+<div class="overview-wrapper">
+
+  <div class="overview-card">
+
+    <!-- LEFT CONTENT -->
+    <div class="left-content">
+      <h2>Grant Buffet Overview</h2>
+
+      <div class="info-block">
+        <h4>Phone Number</h4>
+        <p>39883839323</p>
+      </div>
+
+      <div class="info-block">
+        <h4>Cuisines</h4>
+        <p>North Indian, Mughlai, Italian, BBQ</p>
+      </div>
+
+      <div class="info-block">
+        <h4>Average Cost</h4>
+        <p>₹ 1000 for two peoples (approx.)</p>
+      </div>
+
+      <div class="info-block">
+        <h4>Famous for</h4>
+        <p>
+          Decor, Live Music, Live Grill, Mutton<br> Roganjosh,
+          Naan, Dahi Vada, Salads, Kulfi,<br> Chicken Tikka
+        </p>
+      </div>
+    </div>
+
+    <!-- RIGHT CONTENT -->
+    <div class="right-content">
+      <div class="timing">
+        <h4>Opening hours</h4>
+        <p><i class="fa-regular fa-clock"></i> 12noon - 3pm, 7pm - 11pm</p>
+      </div>
+
+      <div class="address">
+        <h4>Address</h4>
+        <p>
+          Upper Ground Floor, East Coast Phoenix, Market City,<br>
+          Vrindavan Nagar,<br> Chennai - 623089
+        </p>
+      </div>
+
+     <div class="map">
+  <img src="map image.png" alt="Chennai Map">
+</div>
+
+
+      <a href="reservation table.html">
+    <button class="reserve-btn">Reserve Now</button>
+</a>
+
+    </div>
+
+  </div>
+
+</div>
+<!-- FOOTER -->
+<footer>
+
+  <!-- TOP -->
+  <div class="footer-top">
+    <div class="footer-grid">
+
+      <div>
+        <h4>Company</h4>
+        <p>About Us</p>
+        <p>Contact Us</p>
+        <p>Customer Reviews</p>
+        <p>Add Your Restaurant</p>
+      </div>
+
+      <div>
+        <h4>Policy Info</h4>
+        <p>Terms & Conditions</p>
+        <p>Cookies Policy</p>
+        <p>Cancellation Policy</p>
+        <p>Privacy Policy</p>
+      </div>
+
+      <div>
+        <h4>Cities</h4>
+        <p>Chennai</p>
+        <p>Bangalore</p>
+        <p>Hyderabad</p>
+        <p>Mumbai</p>
+      </div>
+
+      <div>
+        <h4>Help</h4>
+        <p>Booking Status</p>
+        <p>Add Restaurant</p>
+      </div>
+
+    </div>
+
+    <!-- LINE -->
+    <div class="divider"></div>
+
+    <!-- CITY RESTAURANTS -->
+    <div class="city-links">
+      <p>Restaurant in Chennai</p>
+      <p>Restaurant in Bangalore</p>
+      <p>Restaurant in Hyderabad</p>
+      <p>Restaurant in Pune</p>
+      <p>Restaurant in Kolkata</p>
+      <p>Restaurant in Mumbai</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+  <div class="footer-bottom-left">
+    © 2025 Book My Table.Co.in. All rights reserved.
+
+    <div class="social-icons">
+      <i class="fab fa-facebook-f"></i>
+      <i class="fab fa-twitter"></i>
+      <i class="fab fa-instagram"></i>
+    </div>
+  </div>
+
+  <div class="footer-bottom-right">
+    <p><i class="fas fa-phone"></i> (123) 8940-985498</p>
+    <p><i class="fas fa-envelope"></i> Info@Bookmytable.com</p>
+    <p><i class="fas fa-location-dot"></i> Chennai 54375387</p>
+  </div>
+</div>
+
+</footer>
+
+
+</body>
+<script>
+  document.getElementById("humanIcon").addEventListener("click", function () {
+    window.location.href = "contact us.html";
+});
+
+document.getElementById("wishlistIcon").addEventListener("click", function () {
+    window.location.href = "wishlist.html";
+});
+
+</script>
+</html>
